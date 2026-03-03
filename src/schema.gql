@@ -1,0 +1,246 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type BusinessUnitType {
+  active: Boolean!
+  id: ID!
+  name: String!
+}
+
+input CreateImageInput {
+  """Base64 encoded image data"""
+  base64Data: String!
+
+  """Description of the image"""
+  description: String
+
+  """File name of the image"""
+  fileName: String!
+
+  """MIME type of the image"""
+  mimeType: String!
+
+  """User ID who uploaded the image"""
+  uploadedBy: ID
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DepartmentType {
+  active: Boolean!
+  id: ID!
+  name: String!
+}
+
+input ImageFilterInput {
+  """Filter by active status"""
+  active: Boolean
+
+  """Filter by MIME type"""
+  mimeType: String
+
+  """Filter by user ID (uploaded by)"""
+  uploadedBy: ID
+}
+
+type ImageType {
+  """Active status"""
+  active: Boolean!
+
+  """Base64 encoded image data"""
+  base64Data: String!
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """Description of the image"""
+  description: String
+
+  """File name of the image"""
+  fileName: String!
+  id: ID!
+
+  """MIME type of the image"""
+  mimeType: String!
+
+  """Last update date"""
+  updatedAt: DateTime!
+
+  """User ID who uploaded the image"""
+  uploadedBy: ID
+}
+
+type Mutation {
+  """Create a new image"""
+  createImage(input: CreateImageInput!): ImageType!
+
+  """Hard delete - permanently delete an image"""
+  deleteImage(id: ID!): Boolean!
+
+  """Soft delete - disable an image"""
+  disableImage(id: ID!): ImageType
+
+  """Update an existing image"""
+  updateImage(id: ID!, input: UpdateImageInput!): ImageType
+}
+
+type Query {
+  """Get image by ID"""
+  image(id: ID!): ImageType
+
+  """Get all images with optional filters"""
+  images(filter: ImageFilterInput): [ImageType!]!
+
+  """Get all images uploaded by a specific user"""
+  imagesByUser(userId: ID!): [ImageType!]!
+
+  """Get user by ID - returns basic user information with IDs"""
+  user(id: ID!): UserType
+
+  """
+  Get detailed user information with populated relationships (BusinessUnit, Roles, Tools, Department)
+  """
+  userDetail(id: ID!): UserDetailType
+
+  """Get all active users with optional filters"""
+  users(filter: UserFilterInput): [UserType!]!
+
+  """Get all users for a specific business unit with detailed information"""
+  usersByBusinessUnit(businessUnitId: ID!): [UserDetailType!]!
+
+  """Get all users in a specific department"""
+  usersByDepartment(departmentId: ID!): [UserType!]!
+
+  """Get multiple users by their IDs"""
+  usersByIds(ids: [ID!]!): [UserType!]!
+
+  """Get all users with a specific role"""
+  usersByRole(roleId: ID!): [UserType!]!
+
+  """Get all users with detailed information and populated relationships"""
+  usersDetail: [UserDetailType!]!
+}
+
+type RoleType {
+  active: Boolean!
+  description: String
+  id: ID!
+  name: String!
+}
+
+type ToolType {
+  active: Boolean!
+
+  """Business unit associated with this tool"""
+  businessUnit: BusinessUnitType
+  id: ID!
+  link: String!
+  title: String!
+  toolMode: [String!]
+}
+
+input UpdateImageInput {
+  """Active status"""
+  active: Boolean
+
+  """Base64 encoded image data"""
+  base64Data: String
+
+  """Description of the image"""
+  description: String
+
+  """File name of the image"""
+  fileName: String
+
+  """MIME type of the image"""
+  mimeType: String
+}
+
+type UserDetailType {
+  active: Boolean!
+  authorized: Boolean!
+  businessUnit: BusinessUnitType
+  clock: Float!
+  createdAt: DateTime
+  departmentData: DepartmentType
+  email: String!
+  id: ID!
+  profileImage: String
+  requiresPasswordChange: Boolean!
+  rolesData: [RoleType!]
+
+  """Supervisor information"""
+  supervisor: UserDetailType
+  toolsData: [ToolType!]
+  updatedAt: DateTime
+  username: String!
+}
+
+input UserFilterInput {
+  """Filter by active status"""
+  active: Boolean
+
+  """Filter by Business Unit ID"""
+  businessUnitId: ID
+
+  """Filter by Department ID"""
+  departmentId: ID
+
+  """Filter by email"""
+  email: String
+
+  """Filter by Role ID"""
+  roleId: ID
+
+  """Filter by username"""
+  username: String
+}
+
+type UserType {
+  """Active status"""
+  active: Boolean!
+
+  """Authorized to access frontend"""
+  authorized: Boolean!
+
+  """Business Unit ID"""
+  businessUnitId: ID!
+
+  """Clock number"""
+  clock: Float!
+
+  """Creation date"""
+  createdAt: DateTime
+
+  """Department ID"""
+  departmentId: ID!
+
+  """Email address"""
+  email: String!
+  id: ID!
+
+  """Profile Image ID"""
+  profileImage: ID!
+
+  """Requires password change"""
+  requiresPasswordChange: Boolean!
+
+  """Role IDs assigned to user"""
+  roleIds: [ID!]!
+
+  """Supervisor user ID"""
+  supervisor: ID
+
+  """Tool IDs assigned to user"""
+  tools: [ID!]!
+
+  """Last update date"""
+  updatedAt: DateTime
+
+  """Username"""
+  username: String!
+}
