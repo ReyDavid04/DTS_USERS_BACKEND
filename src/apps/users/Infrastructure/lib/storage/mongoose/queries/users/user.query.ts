@@ -126,7 +126,7 @@ export class UserQuery implements IUserRepository {
             .populate('businessUnitId', 'name active')
             .populate('roleIds', 'name description active')
             .populate('departmentId', 'name active')
-            .populate('supervisor', 'username email')
+            .populate('supervisor', 'username email clock')
             .populate({
                 path: 'tools',
                 select: 'title link toolMode active businessUnitId',
